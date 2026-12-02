@@ -15,24 +15,20 @@
  */
 class Solution {
 
-    List<Integer> li = new ArrayList<>();
+    public boolean validateBST(TreeNode root, long min, long max){
+          
+          if(root == null) return true;
 
-    public List<Integer> inorder(TreeNode root){
-        if(root != null){
-            inorder(root.left);
-            li.add(root.val);
-            inorder(root.right);
-        }
-        return li;
+          if(root.val < min || root.val > max) return false;
+
+          boolean left = validateBST(root.left, min, (long)root.val-1);
+          boolean right = validateBST(root.right, (long)root.val+1, max);
+
+          return left && right;
     }
 
 
     public boolean isValidBST(TreeNode root) {
-        inorder(root);
-
-        for(int i=0; i<li.size()-1; i++){
-            if(li.get(i) >= li.get(i+1)) return false;
-        }
-        return true;
+        return validateBST(root, Long.MIN_VALUE, Long.MAX_VALUE);
     }
 }
