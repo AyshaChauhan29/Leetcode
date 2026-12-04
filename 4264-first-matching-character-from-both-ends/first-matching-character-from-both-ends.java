@@ -1,29 +1,18 @@
 class Solution {
     public int firstMatchingIndex(String s) {
-        
-        char[] ch = s.toCharArray();
-        int n = ch.length;
-
-
-        // "for(int i=0; i<n; i++){
-        //     if(s.charAt(i) == s.charAt(n-i-1)){
-        //         return i;
-        //         break;
-        //     }     
-        // }
-        // return -1;"
-
-
         int low = 0;
-        int high = n-1;
+        int high = s.length()-1;
+        int ans = -1;
 
-        while(low <= high){
-           if(ch[low] == ch[high])
-           return low;
+        while(low <= high) {
+            if(s.charAt(low) == s.charAt(high)) {
+                ans = low;
+                break;
+            }
 
-           low++;
-           high--;
+            low++;
+            high--;
         }
-        return -1;
+        return ans;
     }
 }
