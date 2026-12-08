@@ -15,19 +15,21 @@
  */
 class Solution {
 
-    List<Integer> li = new ArrayList<>();
+    //List<Integer> li = new ArrayList<>();
 
-    public List<Integer> inorder(TreeNode root){
-        if(root != null){
-            inorder(root.left);
-            li.add(root.val);
-            inorder(root.right);
-        }
-        return li;
-    }
+    HashSet<Integer> set = new HashSet<>();
+
+    // public List<Integer> inorder(TreeNode root){
+    //     if(root != null){
+    //         inorder(root.left);
+    //         li.add(root.val);
+    //         inorder(root.right);
+    //     }
+    //     return li;
+    // }
 
     public boolean findTarget(TreeNode root, int k) {
-        inorder(root);
+        //inorder(root);
 
         // for(int i=0; i<li.size(); i++){
         //     for(int j=i+1; j<li.size(); j++){
@@ -36,23 +38,39 @@ class Solution {
         // }
         // return false;
 
-        int i = 0;
-        int j = li.size() - 1;
+        // int i = 0;
+        // int j = li.size() - 1;
 
-        while (i < j) {
-            int sum = li.get(i) + li.get(j);
+        // while (i < j) {
+        //     int sum = li.get(i) + li.get(j);
 
-            if (sum == k) {
-                return true;
-            }
-            else if (sum < k) {
-                i++;
-            }
-            else {
-                j--;
-            }
+        //     if (sum == k) {
+        //         return true;
+        //     }
+        //     else if (sum < k) {
+        //         i++;
+        //     }
+        //     else {
+        //         j--;
+        //     }
+        // }
+
+        // return false;
+
+
+        if (root == null) {
+            return false;
         }
 
-        return false;
+        int target = k - root.val;
+
+        if (set.contains(target)) {
+            return true;
+        }
+
+        set.add(root.val);
+
+        return findTarget(root.left, k) ||
+               findTarget(root.right, k);
     }
 }
