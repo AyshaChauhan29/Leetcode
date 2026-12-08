@@ -29,11 +29,30 @@ class Solution {
     public boolean findTarget(TreeNode root, int k) {
         inorder(root);
 
-        for(int i=0; i<li.size(); i++){
-            for(int j=i+1; j<li.size(); j++){
-                if(li.get(i) + li.get(j) == k) return true;
+        // for(int i=0; i<li.size(); i++){
+        //     for(int j=i+1; j<li.size(); j++){
+        //         if(li.get(i) + li.get(j) == k) return true;
+        //     }
+        // }
+        // return false;
+
+        int i = 0;
+        int j = li.size() - 1;
+
+        while (i < j) {
+            int sum = li.get(i) + li.get(j);
+
+            if (sum == k) {
+                return true;
+            }
+            else if (sum < k) {
+                i++;
+            }
+            else {
+                j--;
             }
         }
+
         return false;
     }
 }
