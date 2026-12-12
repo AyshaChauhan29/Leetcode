@@ -9,6 +9,16 @@
  */
 class Solution {
 
+    // public boolean checkNode(TreeNode root, TreeNode x){
+    //     if(root == x) return true;
+
+    //     boolean left = checkNode(root.left, x);
+    //     boolean right = checkNode(root.right, x);
+
+    //     return left || right;
+    // }
+
+
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
         if(root == null) return null;
 
@@ -26,5 +36,39 @@ class Solution {
         if(left != null) return left;
 
         return right;
+
+    //     if(p == q) return p;
+
+    //     if(root == p || root == q) {
+    //         return root;
+    //     }
+        
+    //     boolean leftP = checkNode(root.left, p);
+    //     boolean rightQ = checkNode(root.right, q);
+
+    //     if(leftP == true || rightQ == false) {
+    //         return root;
+    //     }
+        
+    //     if(leftP == false && rightQ  == false){
+    //         return root;
+    //     }
+        
+    //     if(leftP == true && rightQ  == false){
+    //         return lowestCommonAncestor(root.left, p, q);
+    //     }
+        
+    //     if(leftP == false && rightQ == true){
+    //         return lowestCommonAncestor(root.right, p, q);
+    //     }
+    //    return root;    //non executable
+
+        // List<TreeNode> ans = new ArrayList<>();
+        
+        // TreeNode leftP = checkNode(root.left, p);
+        // TreeNode rightQ = checkNode(root.right, q);
+
+        // li.add(leftP);
+
     }
 }
