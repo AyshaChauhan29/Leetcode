@@ -17,11 +17,37 @@ class Solution {
 
         boolean[] visited = new boolean[n];
         
-        helper(0, rooms, visited);
+        // helper(0, rooms, visited);
 
-        for(int i=0; i<n; i++){
-            if(visited[i] == false) return false;
+        // for(int i=0; i<n; i++){
+        //     if(visited[i] == false) return false;
+        // }
+        // return true;
+
+        
+        //USING BFS Approach
+        Queue<Integer> q = new LinkedList<>();
+
+        q.offer(0);
+        visited[0] = true;
+
+        int count = 1;
+
+        while(!q.isEmpty()){
+
+            int node = q.poll();
+
+            for(int key : rooms.get(node)){
+
+                if(!visited[key]){
+
+                    visited[key] = true;
+                    q.offer(key);
+                    count++;
+                }
+            }
         }
-        return true;
+
+        return count == n;
     }
 }
