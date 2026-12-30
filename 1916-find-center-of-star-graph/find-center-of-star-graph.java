@@ -1,27 +1,29 @@
 class Solution {
     public int findCenter(int[][] edges) {
-    /*    HashSet<Integer> set = new HashSet<>();
-        int row = edges.length;
-        int col = 2;
+        int n = edges.length;
 
-        for(int i=0; i<row; i++){
-            for(int j=0; j<col; j++){
-                if(set.contains(edges[i][j])){
-                    return edges[i][j];
-                }else{
-                    set.add(edges[i][j]);
-                }
-            }
+        // int[] indeg = new int[n+1];
+        // int[] outdeg = new int[n+1];
+
+        // for(int[] e : edges){
+        //     indeg[e[1]]++;
+        //     outdeg[e[0]]++;
+        // }
+
+        // for(int i=0; i<=n; i++){
+        //     if(indeg[i] == n-1 && outdeg[i] == 0) return i;
+        // }
+        // return -1;
+
+        for (int[] e : edges) {
+            int a = edges[0][0];
+            int b = edges[0][1];
+            int c = edges[1][0];
+            int d = edges[1][1];
+
+            if(a == c || a == d) return a;
+            else return b;
         }
-        return -1;        */
-
-
-        //edges[i][0] is the first node of edge i.
-        //edges[i][1] is the second node of edge i.
-        int a = edges[0][0];
-        int b = edges[0][1];
-
-        if(a == edges[1][0] || a == edges[1][1]) return a;
-        return b;
+        return -1;
     }
 }
